@@ -1,0 +1,39 @@
+# Xcode のプロジェクトを生成する設定(XcodeGen)。
+#   brew install xcodegen
+#   cd apps/photo-sweeper && xcodegen generate && open PhotoSweeper.xcodeproj
+name: PhotoSweeper
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: ja
+packages:
+  PhotoSweepCore:
+    path: PhotoSweepCore
+targets:
+  PhotoSweeper:
+    type: application
+    platform: iOS
+    sources:
+      - path: PhotoSweeper
+    dependencies:
+      - package: PhotoSweepCore
+    info:
+      path: PhotoSweeper/Info.plist
+      properties:
+        CFBundleDisplayName: 写真せいり
+        CFBundleDevelopmentRegion: ja
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        NSPhotoLibraryUsageDescription: 似た写真や不要そうな写真を探し、選んだ写真を削除するために使います。解析はこの iPhone の中だけで行い、写真を外部に送ることはありません。
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        # 自分の Apple ID で署名するときは、他の人と重ならない値に変える(例:com.あなたの名前.photosweeper)
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.photosweeper
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES

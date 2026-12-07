@@ -1,0 +1,10 @@
+# XcodeGen で生成するもの
+PhotoSweeper.xcodeproj/
+PhotoSweeper/Info.plist
+# ビルド成果物
+.build/
+PhotoSweepCore/.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
